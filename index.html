@@ -2,7 +2,13 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="color-scheme" content="light only">
+  <meta name="supported-color-schemes" content="light only">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="SPACE">
+  <meta name="mobile-web-app-capable" content="yes">
   <title>SPACE</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -37,16 +43,44 @@
       box-sizing: border-box;
     }
 
+    html, body {
+      background-color: #FFFCF7 !important;
+      color-scheme: light only !important;
+    }
+
     body {
       font-family: 'Outfit', sans-serif;
       font-weight: 300;
-      background: var(--white);
-      color: var(--text-primary);
+      color: #3D3530 !important;
       min-height: 100vh;
       min-height: 100dvh;
       display: flex;
       flex-direction: column;
       overflow-x: hidden;
+    }
+
+    /* Force light backgrounds on all major elements */
+    .container, .form-container, .field, header {
+      background-color: transparent !important;
+      color: #3D3530 !important;
+    }
+
+    textarea {
+      background-color: #FFF9F0 !important;
+      color: #3D3530 !important;
+    }
+
+    label {
+      color: #3D3530 !important;
+    }
+
+    .mode-btn {
+      background-color: #FFF9F0 !important;
+      color: #6B5E54 !important;
+    }
+
+    .mode-btn.active {
+      color: #3D3530 !important;
     }
 
     /* Sunrise gradient background */
