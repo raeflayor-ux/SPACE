@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SPACE</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Outfit:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --white: #FFFCF7;
+      --soft-white: #FFF9F0;
+      --warm-gray: #F5EFE6;
+      --cloud: #E8DFD5;
+      --lavender-gray: #D4CCC4;
+      --text-primary: #3D3530;
+      --text-secondary: #6B5E54;
+      --text-muted: #9A8B7F;
+      
+      /* Sunrise palette */
+      --coral: #E8927C;
+      --coral-soft: #F2A999;
+      --rose: #D4847A;
+      --peach: #F4C4A8;
+      --amber: #E5A861;
+      --gold: #D4A056;
+      --gold-light: #F5D49A;
+      
+      --radius: 16px;
+      --radius-sm: 8px;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Outfit', sans-serif;
+      font-weight: 300;
+      background: var(--white);
+      color: var(--text-primary);
+      min-height: 100vh;
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+    }
+
+    /* Sunrise gradient background */
+    .atmosphere {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 40vh;
+      background: linear-gradient(
+        180deg,
+        rgba(244, 196, 168, 0.3) 0%,
+        rgba(232, 146, 124, 0.15) 30%,
+        rgba(255, 252, 247, 0) 100%
+      );
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .container {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 520px;
+      margin: 0 auto;
+      padding: 32px 24px 48px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Header */
+    header {
+      text-align: center;
+      margin-bottom: 40px;
+      animation: fadeDown 0.8s ease-out;
+    }
+
+    @keyframes fadeDown {
+      from {
+        opacity: 0;
+        transform: translateY(-12px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Horizon Icon with Shimmering Water */
+    .icon-horizon {
+      position: relative;
+      width: 64px;
+      height: 64px;
+      margin: 0 auto 20px;
+    }
+
+    .icon-horizon .sun {
+      width: 28px;
+      height: 28px;
+      background: linear-gradient(135deg, var(--peach) 0%, var(--coral) 100%);
+      border-radius: 50%;
+      position: absolute;
+      top: 10px;
+      left: 50%;
+      transform: translateX(-50%);
+      box-shadow: 0 0 24px rgba(232, 146, 124, 0.5);
+    }
+
+    .icon-horizon .horizon-line {
+      position: absolute;
+      top: 34px;
+      left: 4px;
+      right: 4px;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    }
+
+    .icon-horizon .water {
+      position: absolute;
+      top: 38px;
+      left: 8px;
+      right: 8px;
+      height: 20px;
+      overflow: hidden;
+    }
+
+    .icon-horizon .shimmer {
+      position: absolute;
+      height: 1.5px;
+      background: linear-gradient(90deg, transparent, var(--gold-light), transparent);
+      border-radius: 1px;
+      animation: shimmer 3s ease-in-out infinite;
+    }
+
+    .icon-horizon .shimmer:nth-child(1) {
+      width: 12px;
+      top: 3px;
+      left: 10px;
+      animation-delay: 0s;
+    }
+
+    .icon-horizon .shimmer:nth-child(2) {
+      width: 8px;
+      top: 3px;
+      left: 28px;
+      animation-delay: 0.4s;
+    }
+
+    .icon-horizon .shimmer:nth-child(3) {
+      width: 16px;
+      top: 8px;
+      left: 6px;
+      animation-delay: 0.8s;
+    }
+
+    .icon-horizon .shimmer:nth-child(4) {
+      width: 10px;
+      top: 8px;
+      left: 26px;
+      animation-delay: 1.2s;
+    }
+
+    .icon-horizon .shimmer:nth-child(5) {
+      width: 14px;
+      top: 13px;
+      left: 14px;
+      animation-delay: 1.6s;
+    }
+
+    .icon-horizon .shimmer:nth-child(6) {
+      width: 6px;
+      top: 13px;
+      left: 32px;
+      animation-delay: 2s;
+    }
+
+    @keyframes shimmer {
+      0%, 100% {
+        opacity: 0.3;
+        transform: scaleX(0.8);
+      }
+      50% {
+        opacity: 1;
+        transform: scaleX(1);
+      }
+    }
+
+    h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 300;
+      font-size: 2.75rem;
+      letter-spacing: 0.15em;
+      color: var(--text-primary);
+      margin-bottom: 12px;
+    }
+
+    .tagline {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 400;
+      font-style: italic;
+      font-size: 1.1rem;
+      color: var(--text-secondary);
+      letter-spacing: 0.02em;
+    }
+
+    /* Mode Toggle */
+    .mode-toggle {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 36px;
+      animation: fadeUp 0.8s ease-out 0.2s both;
+    }
+
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(12px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .mode-btn {
+      padding: 12px 20px;
+      border: 1px solid var(--cloud);
+      background: var(--soft-white);
+      border-radius: var(--radius);
+      font-family: 'Outfit', sans-serif;
+      font-weight: 400;
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      cursor: pointer;
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .mode-btn::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: linear-gradient(135deg, var(--peach), var(--coral-soft));
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    .mode-btn span {
+      position: relative;
+      z-index: 1;
+    }
+
+    .mode-btn:hover {
+      border-color: var(--coral-soft);
+      transform: translateY(-2px);
+    }
+
+    .mode-btn.active {
+      border-color: var(--coral);
+      color: var(--text-primary);
+      box-shadow: 0 4px 20px rgba(232, 146, 124, 0.2);
+    }
+
+    .mode-btn.active::before {
+      opacity: 0.15;
+    }
+
+    /* Form */
+    .form-container {
+      flex: 1;
+      animation: fadeUp 0.8s ease-out 0.4s both;
+    }
+
+    .form-section {
+      display: none;
+    }
+
+    .form-section.active {
+      display: block;
+      animation: fadeIn 0.4s ease-out;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .field {
+      margin-bottom: 28px;
+    }
+
+    label {
+      display: block;
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 400;
+      font-size: 1.15rem;
+      color: var(--text-primary);
+      margin-bottom: 10px;
+    }
+
+    textarea {
+      width: 100%;
+      min-height: 80px;
+      padding: 16px;
+      border: 1px solid var(--cloud);
+      border-radius: var(--radius-sm);
+      background: var(--soft-white);
+      font-family: 'Outfit', sans-serif;
+      font-weight: 300;
+      font-size: 1rem;
+      color: var(--text-primary);
+      resize: vertical;
+      transition: all 0.3s ease;
+      line-height: 1.6;
+    }
+
+    textarea::placeholder {
+      color: var(--lavender-gray);
+    }
+
+    textarea:focus {
+      outline: none;
+      border-color: var(--coral-soft);
+      background: var(--white);
+      box-shadow: 0 4px 20px rgba(232, 146, 124, 0.1);
+    }
+
+    /* Timestamp */
+    .timestamp {
+      text-align: center;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-bottom: 24px;
+      letter-spacing: 0.03em;
+    }
+
+    /* Actions */
+    .actions {
+      display: flex;
+      gap: 12px;
+      margin-top: auto;
+      padding-top: 24px;
+    }
+
+    .btn {
+      flex: 1;
+      padding: 16px 24px;
+      border: none;
+      border-radius: var(--radius);
+      font-family: 'Outfit', sans-serif;
+      font-weight: 400;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .btn-copy {
+      background: linear-gradient(135deg, var(--coral) 0%, var(--rose) 100%);
+      color: white;
+      box-shadow: 0 4px 20px rgba(232, 146, 124, 0.3);
+    }
+
+    .btn-copy:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 28px rgba(232, 146, 124, 0.4);
+    }
+
+    .btn-copy:active {
+      transform: translateY(0);
+    }
+
+    .btn-clear {
+      background: var(--warm-gray);
+      color: var(--text-secondary);
+    }
+
+    .btn-clear:hover {
+      background: var(--cloud);
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 32px;
+      left: 50%;
+      transform: translateX(-50%) translateY(100px);
+      background: var(--text-primary);
+      color: var(--white);
+      padding: 16px 28px;
+      border-radius: var(--radius);
+      font-size: 0.95rem;
+      opacity: 0;
+      transition: all 0.4s ease;
+      z-index: 100;
+    }
+
+    .toast.show {
+      transform: translateX(-50%) translateY(0);
+      opacity: 1;
+    }
+
+    /* Mobile adjustments */
+    @media (max-width: 480px) {
+      .container {
+        padding: 24px 20px 40px;
+      }
+
+      h1 {
+        font-size: 2.25rem;
+      }
+
+      .tagline {
+        font-size: 1rem;
+      }
+
+      .mode-toggle {
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      .mode-btn {
+        width: 100%;
+      }
+    }
+
+    /* Cirrus cloud accents */
+    .cloud-accent {
+      position: fixed;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .cloud-accent-1 {
+      top: 15%;
+      right: -10%;
+      width: 300px;
+      height: 60px;
+      background: linear-gradient(90deg, transparent, rgba(212, 204, 196, 0.2), transparent);
+      transform: rotate(-5deg);
+      filter: blur(20px);
+    }
+
+    .cloud-accent-2 {
+      top: 25%;
+      left: -15%;
+      width: 400px;
+      height: 40px;
+      background: linear-gradient(90deg, transparent, rgba(244, 196, 168, 0.15), transparent);
+      transform: rotate(3deg);
+      filter: blur(25px);
+    }
+  </style>
+</head>
+<body>
+  <div class="atmosphere"></div>
+  <div class="cloud-accent cloud-accent-1"></div>
+  <div class="cloud-accent cloud-accent-2"></div>
+
+  <div class="container">
+    <header>
+            <!-- Horizon Icon with Shimmering Water -->
+      <div class="icon-horizon">
+        <div class="sun"></div>
+        <div class="horizon-line"></div>
+        <div class="water">
+          <div class="shimmer"></div>
+          <div class="shimmer"></div>
+          <div class="shimmer"></div>
+          <div class="shimmer"></div>
+          <div class="shimmer"></div>
+          <div class="shimmer"></div>
+        </div>
+      </div>
+
+      <h1>SPACE</h1>
+      <p class="tagline">Stillness Provides A Clear Entry</p>
+    </header>
+
+    <div class="mode-toggle">
+      <button class="mode-btn active" data-mode="idea"><span>idea</span></button>
+      <button class="mode-btn" data-mode="insight"><span>insight</span></button>
+      <button class="mode-btn" data-mode="shift"><span>perspective shift</span></button>
+    </div>
+
+    <p class="timestamp" id="timestamp"></p>
+
+    <div class="form-container">
+      <!-- Idea Form -->
+      <div class="form-section active" id="form-idea">
+        <div class="field">
+          <label>What landed?</label>
+          <textarea id="idea-landed" placeholder="raw, unfiltered, imperfect words are fine"></textarea>
+        </div>
+        <div class="field">
+          <label>What invited the idea?</label>
+          <textarea id="idea-invited" placeholder="trigger, moment, context"></textarea>
+        </div>
+        <div class="field">
+          <label>Where did the idea land?</label>
+          <textarea id="idea-where" placeholder="body, mind, emotion"></textarea>
+        </div>
+        <div class="field">
+          <label>What does the idea want?</label>
+          <textarea id="idea-want" placeholder="if you listened, what's it asking for"></textarea>
+        </div>
+      </div>
+
+      <!-- Insight Form -->
+      <div class="form-section" id="form-insight">
+        <div class="field">
+          <label>What became clear?</label>
+          <textarea id="insight-clear" placeholder="the seeing itself"></textarea>
+        </div>
+        <div class="field">
+          <label>What carried it?</label>
+          <textarea id="insight-carried" placeholder="person, song, moment, experience"></textarea>
+        </div>
+        <div class="field">
+          <label>What does this change?</label>
+          <textarea id="insight-change" placeholder="for me, for how I understand something"></textarea>
+        </div>
+        <div class="field">
+          <label>How does it feel to know this?</label>
+          <textarea id="insight-feel" placeholder="the body's response"></textarea>
+        </div>
+      </div>
+
+      <!-- Perspective Shift Form -->
+      <div class="form-section" id="form-shift">
+        <div class="field">
+          <label>Where was I standing?</label>
+          <textarea id="shift-before" placeholder="the old frame"></textarea>
+        </div>
+        <div class="field">
+          <label>Where did I move to?</label>
+          <textarea id="shift-after" placeholder="the new angle"></textarea>
+        </div>
+        <div class="field">
+          <label>What made me move?</label>
+          <textarea id="shift-catalyst" placeholder="conversation, experience, question, friction"></textarea>
+        </div>
+        <div class="field">
+          <label>What's visible now?</label>
+          <textarea id="shift-visible" placeholder="what can I see from here that I couldn't before"></textarea>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button class="btn btn-clear" id="btn-clear">clear</button>
+        <button class="btn btn-copy" id="btn-copy">copy to clipboard</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast">Copied to clipboard</div>
+
+  <script>
+    // Timestamp
+    function updateTimestamp() {
+      const now = new Date();
+      const options = { 
+        weekday: 'long', 
+        year: 'numeric', 
+        month: 'long', 
+        day: 'numeric',
+        hour: 'numeric',
+        minute: '2-digit'
+      };
+      document.getElementById('timestamp').textContent = now.toLocaleDateString('en-US', options);
+    }
+    updateTimestamp();
+
+    // Mode Toggle
+    const modeBtns = document.querySelectorAll('.mode-btn');
+    const formSections = document.querySelectorAll('.form-section');
+    let currentMode = 'idea';
+
+    modeBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const mode = btn.dataset.mode;
+        currentMode = mode;
+
+        modeBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+
+        formSections.forEach(section => {
+          section.classList.remove('active');
+          if (section.id === `form-${mode}`) {
+            section.classList.add('active');
+          }
+        });
+      });
+    });
+
+    // Copy to Clipboard
+    document.getElementById('btn-copy').addEventListener('click', () => {
+      const timestamp = document.getElementById('timestamp').textContent;
+      let output = '';
+
+      if (currentMode === 'idea') {
+        output = `## IDEA
+*${timestamp}*
+
+**What landed?**
+${document.getElementById('idea-landed').value || '—'}
+
+**What invited it?**
+${document.getElementById('idea-invited').value || '—'}
+
+**Where did it land?**
+${document.getElementById('idea-where').value || '—'}
+
+**What does it want?**
+${document.getElementById('idea-want').value || '—'}
+
+---`;
+      } else if (currentMode === 'insight') {
+        output = `## INSIGHT
+*${timestamp}*
+
+**What became clear?**
+${document.getElementById('insight-clear').value || '—'}
+
+**What carried it?**
+${document.getElementById('insight-carried').value || '—'}
+
+**What does this change?**
+${document.getElementById('insight-change').value || '—'}
+
+**How does it feel to know this?**
+${document.getElementById('insight-feel').value || '—'}
+
+---`;
+      } else if (currentMode === 'shift') {
+        output = `## PERSPECTIVE SHIFT
+*${timestamp}*
+
+**Where was I standing?**
+${document.getElementById('shift-before').value || '—'}
+
+**Where did I move to?**
+${document.getElementById('shift-after').value || '—'}
+
+**What made me move?**
+${document.getElementById('shift-catalyst').value || '—'}
+
+**What's visible now?**
+${document.getElementById('shift-visible').value || '—'}
+
+---`;
+      }
+
+      navigator.clipboard.writeText(output).then(() => {
+        showToast('Copied to clipboard');
+      }).catch(err => {
+        showToast('Could not copy');
+      });
+    });
+
+    // Clear
+    document.getElementById('btn-clear').addEventListener('click', () => {
+      if (confirm('Clear all fields?')) {
+        document.querySelectorAll('textarea').forEach(ta => ta.value = '');
+        updateTimestamp();
+        showToast('Cleared');
+      }
+    });
+
+    // Toast
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      toast.textContent = message;
+      toast.classList.add('show');
+      setTimeout(() => {
+        toast.classList.remove('show');
+      }, 2000);
+    }
+  </script>
+</body>
+</html>
